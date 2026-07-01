@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 const Join = () => {
+  const [selectedPlan, setSelectedPlan] = useState(0);
+
   const plans = [
     {
       title: "BASIC",
@@ -36,7 +38,7 @@ const Join = () => {
   ];
 
   return (
-    <section id="join" className="bg-white py-24 text-white">
+    <section id="join" className="bg-white py-24">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Heading */}
@@ -50,19 +52,20 @@ const Join = () => {
         </div>
 
         {/* Plans */}
-       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-0 border border-gray-800">
+        <div className="grid grid-cols-1 lg:grid-cols-3 border border-gray-300">
 
           {plans.map((plan, index) => (
             <div
               key={index}
-              className="border-r border-gray-800 last:border-r-0 flex flex-col justify-between min-h-[300px] hover:bg-zinc-900 transition-all duration-300"
+              onClick={() => setSelectedPlan(index)}
+              className="border-r last:border-r-0 border-gray-300 flex flex-col justify-between min-h-[500px] bg-white cursor-pointer"
             >
               <div className="p-12 text-center">
-                <h3 className="text-red-600 text-4xl font-black uppercase mb-20">
+                <h3 className="text-red-600 text-4xl font-black uppercase mb-16">
                   {plan.title}
                 </h3>
 
-                <div className="space-y-4 text-gray-400 text-sm font-medium">
+                <div className="space-y-4 text-gray-500 text-sm font-medium">
                   {plan.features.map((feature, idx) => (
                     <p key={idx}>{feature}</p>
                   ))}
@@ -72,17 +75,21 @@ const Join = () => {
                   {plan.price}
                 </h4>
               </div>
-               <button className="bg-red-600 hover:bg-red-700 py-6 uppercase font-bold tracking-wider md:min-w-[411px] flex items-center justify-center  transition">
-                Enroll Now
-                <ArrowRight size={20} />
-              </button>
+
+              {/* Selected Plan மட்டும் Button */}
+              {selectedPlan === index && (
+                <button className="w-full bg-red-600 hover:bg-red-700 py-6 uppercase font-bold tracking-wider flex items-center justify-center gap-2 text-white transition">
+                  Enroll Now
+                  <ArrowRight size={20} />
+                </button>
+              )}
             </div>
           ))}
+
         </div>
-        
+
       </div>
     </section>
   );
 };
-
 export default Join;

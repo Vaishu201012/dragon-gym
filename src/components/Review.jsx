@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Quote, Star } from 'lucide-react';
+import review1 from '../assets/review1.png';
 
 const Review = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -9,7 +10,7 @@ const Review = () => {
       text: "Lorem ipsum dolor sit amet consectetur magnis massa fringilla purus porta sed varius. Mauris egestas pharetra sed id egest. Vulputate malesuada purus amet turpis arcu venenatis cum nisl. Lorem tincidunt urna laoreet auctor. Vestibulum sit quam mi dui egestas convallis a tellus. Id urna aliquam risus mauris lectus. Lorem convallis elit.",
       author: "Neil Francis",
       rating: 4.2,
-      image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=200&auto=format&fit=crop",
+      image: review1,
     },
     {
       text: "Lorem ipsum dolor sit amet consectetur magnis massa fringilla purus porta sed varius. Mauris egestas pharetra sed id egest. Vulputate malesuada purus amet turpis arcu venenatis cum nisl. Lorem tincidunt urna laoreet auctor.",
@@ -24,14 +25,6 @@ const Review = () => {
       image: "https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=200&auto=format&fit=crop",
     },
   ];
-
-  // Auto-slide effect
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % reviews.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [reviews.length]);
 
   // Render stars based on rating
   const renderStars = (rating) => {

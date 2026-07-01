@@ -1,11 +1,22 @@
 import React from 'react';
+import john from '../assets/john.png';
+import vaishu1 from '../assets/vaishu1.png';
+import vaishu8 from '../assets/vaishu8.png';
+import vaishu3 from '../assets/vaishu3.png';
+import vaishu4 from '../assets/vaishu4.png';
+import vaishu5 from '../assets/vaishu5.png';
+import vaishu6 from '../assets/vaishu6.png';
+import vaishu7 from '../assets/vaishu7.png';
+import vaishu9 from '../assets/vaishu9.png';
+
+
 
 const Coaches = ({ onSelectTrainer }) => {
   const trainers = [
     {
       name: 'John Snow',
       specialty: 'Body Building Coach',
-      image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600&auto=format&fit=crop&h=600',
+      image:john,
       age: 29,
       experience: '5 Years',
       phone: '+1 98216549210',
@@ -17,9 +28,14 @@ const Coaches = ({ onSelectTrainer }) => {
         { name: 'Weight Training', value: 83 },
       ],
       instagramImages: [
-        'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop',
+        vaishu1,
+        vaishu8,
+        vaishu3,
+        vaishu4,
+        vaishu5,
+        vaishu6,
+        vaishu7,
+        vaishu9,
       ],
     },
     {

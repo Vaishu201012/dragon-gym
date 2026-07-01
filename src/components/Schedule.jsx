@@ -1,5 +1,14 @@
 import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import weighttraining from "../assets/weighttraining.png"; 
+import weighttraining2 from "../assets/weighttraining2.png";
+import plyo from "../assets/plyo.png";
+import crossfit from "../assets/crossfit.png";
+import vaishu from "../assets/vaishu.png";
+import bobybuilding from "../assets/bobybuilding.png";
+import vaishu2 from "../assets/vaishu2.png";
+
+
 
 const Schedule = () => {
   const scheduleItems = [
@@ -7,50 +16,50 @@ const Schedule = () => {
       day: "SUNDAY, 25TH NOV",
       category: "CARDIO",
       workout: "WEIGHT TRAINING",
-      image:
-        "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800",
+      image:weighttraining
+        ,
     },
     {
       day: "MONDAY, 25TH NOV",
       category: "CARDIO",
       workout: "WEIGHT TRAINING",
-      image:
-        "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800",
+      image:weighttraining2
+        ,
     },
     {
       day: "TUESDAY, 25TH NOV",
       category: "CARDIO",
       workout: "PLYO",
-      image:
-        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800",
+      image:plyo
+        ,
     },
     {
       day: "WEDNESDAY, 27TH NOV",
       category: "CARDIO",
       workout: "CROSSFIT",
-      image:
-        "https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=800",
+      image:crossfit
+        ,
     },
     {
       day: "THURSDAY, 28TH NOV",
       category: "BODY BUILDING",
       workout: "PLYO",
-      image:
-        "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800",
+      image:vaishu
+        ,
     },
     {
       day: "FRIDAY, 29TH NOV",
       category: "PLYO",
       workout: "BODY BUILDING",
-      image:
-        "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800",
+      image:bobybuilding
+        ,
     },
     {
       day: "SATURDAY, 30TH NOV",
       category: "WEIGHT TRAINING",
       workout: "CROSSFIT",
-      image:
-        "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=800",
+      image:vaishu2
+        ,
     },
   ];
 
@@ -82,12 +91,12 @@ const Schedule = () => {
           {/* Red Card */}
           <div className="bg-red-600 min-h-[280px] md:min-h-[340px] flex flex-col justify-between p-8">
             <div>
-              <h3 className="text-white text-4xl font-bold">
+              <h3 className="text-white  text-3xl text-right font-bold">
                 24<sup>TH</sup> _
                 30<sup>TH</sup>
               </h3>
 
-              <p className="text-white text-2xl font-bold uppercase mt-6">
+              <p className="text-white text-2xl text-right font-bold uppercase mt-5">
                 November 2019
               </p>
             </div>
@@ -112,6 +121,7 @@ const Schedule = () => {
             >
               <img
                 src={item.image}
+                 
                 alt={item.day}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
               />
@@ -119,13 +129,14 @@ const Schedule = () => {
               <div className="absolute inset-0 bg-black/55 group-hover:bg-black/40 transition" />
 
               <div className="absolute top-6 left-6 right-6">
-                <h3 className="text-white font-bold text-xl uppercase">
+                <h3 className="text-white font-bold  text-right text-xl uppercase">
                   {item.day}
                 </h3>
               </div>
 
               <div className="absolute bottom-6 left-6">
                 <h4 className="text-white text-3xl font-bold uppercase">
+                   
                   {item.category}
                 </h4>
 

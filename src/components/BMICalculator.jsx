@@ -1,153 +1,277 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import bmigirl from "../assets/bmiimage.png";
 
 const BMICalculator = () => {
-  const [height, setHeight] = useState('');
-  const [weight, setWeight] = useState('');
-  const [age, setAge] = useState('');
-  const [gender, setGender] = useState('male');
+  const [height, setHeight] = useState("");
+  const [weight, setWeight] = useState("");
+  const [age, setAge] = useState("");
+  const [gender, setGender] = useState("");
   const [bmiValue, setBmiValue] = useState(null);
-  const [bmiStatus, setBmiStatus] = useState('');
-  const [error, setError] = useState('');
+  const [bmiStatus, setBmiStatus] = useState("");
+  const [error, setError] = useState("");
 
-  const calculateBMI = (e) => {
-    e.preventDefault();
-    if (!height || !weight || !age) {
-      setError('Please fill in all fields.');
-      return;
-    }
-    const h = parseFloat(height) / 100;
-    const w = parseFloat(weight);
-    if (isNaN(h) || isNaN(w) || h <= 0 || w <= 0) {
-      setError('Please enter valid positive values.');
+  const calculateBMI = () => {
+    if (!height || !weight || !age || !gender) {
+      setError("Please fill all fields");
       return;
     }
 
-    setError('');
+    const h = Number(height) / 100;
+    const w = Number(weight);
+
+    if (h <= 0 || w <= 0) {
+      setError("Please enter valid values");
+      return;
+    }
+
     const bmi = w / (h * h);
-    const roundedBmi = bmi.toFixed(1);
-    setBmiValue(roundedBmi);
+    const result = bmi.toFixed(1);
+
+    setBmiValue(result);
+    setError("");
 
     if (bmi < 18.5) {
-      setBmiStatus('Underweight');
-    } else if (bmi >= 18.5 && bmi < 25) {
-      setBmiStatus('Normal Weight');
-    } else if (bmi >= 25 && bmi < 30) {
-      setBmiStatus('Overweight');
+      setBmiStatus("Underweight");
+    } else if (bmi < 25) {
+      setBmiStatus("Normal Weight");
+    } else if (bmi < 30) {
+      setBmiStatus("Overweight");
     } else {
-      setBmiStatus('Obese');
+      setBmiStatus("Obese");
     }
-  };
-
-  const clearForm = () => {
-    setHeight('');
-    setWeight('');
-    setAge('');
-    setGender('male');
-    setBmiValue(null);
-    setBmiStatus('');
-    setError('');
   };
 
   return (
     <section
       id="bmi"
-      className="relative min-h-screen flex items-center bg-gray-100 md:bg-cover md:bg-center"
+      className="relative min-h-screen bg-cover bg-center flex items-center justify-center lg:justify-end"
       style={{
         backgroundImage: `url(${bmigirl})`,
       }}
     >
-      {/* Dark Overlay - Only on desktop */}
-      <div className="absolute inset-0 bg-black/40 hidden md:block"></div>
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/25"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        <div className="flex justify-center md:justify-end items-center min-h-screen">
-          
-          {/* CALCULATOR FORM - Centered on mobile, Right side on desktop */}
-          <div className="w-full max-w-xl">
-            <div className="bg-white rounded-lg shadow-2xl mx-auto">
-              <div className="p-6 sm:p-8 md:p-12">
-                <h2 className="text-center text-red-600 text-3xl sm:text-4xl md:text-5xl font-black uppercase">
-                  Calculate Your
-                </h2>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-center lg:justify-end">
+          <div className="w-full max-w-[520px] bg-[#F5F5F5] shadow-2xl">
+            {/* Content */}
+            <div className="px-[42px] pt-[50px] pb-[45px]">
+              {/* Heading */}
+              <h2
+                className="
+                  text-center
+                  text-[#FF2A1F]
+                  font-['Oswald']
+                  font-bold
+                  uppercase
+                  text-[34px]
+                  md:text-[52px]
+                  leading-none
+                "
+              >
+                CALCULATE YOUR
+              </h2>
 
-                <p className="text-center text-gray-600 uppercase mt-2 sm:mt-4 text-sm sm:text-base">
-                  Body Mass Index
-                </p>
+              <p
+                className="
+                  text-center
+                  mt-5
+                  text-[#666666]
+                  font-['Oswald']
+                  font-normal
+                  uppercase
+                  text-[14px]
+                  md:text-[18px]
+                "
+              >
+                BODY MASS INDEX
+              </p>
 
-                {/* BMI Result Display */}
-                {bmiValue && (
-                  <div className="mt-6 p-4 bg-gray-50 rounded-lg text-center">
-                    <p className="text-3xl font-bold text-red-600">{bmiValue}</p>
-                    <p className="text-gray-700 font-semibold">{bmiStatus}</p>
-                  </div>
-                )}
+              {/* Result */}
+              {bmiValue && (
+                <div className="mt-8 text-center">
+                  <h3 className="text-5xl font-bold text-[#FF2A1F] font-['Oswald']">
+                    {bmiValue}
+                  </h3>
+                  <p className="mt-2 text-gray-700 font-['Oswald'] text-lg">
+                    {bmiStatus}
+                  </p>
+                </div>
+              )}
 
-                {error && (
-                  <div className="mt-4 p-3 bg-red-100 text-red-600 rounded-lg text-sm text-center">
-                    {error}
-                  </div>
-                )}
+              {/* Error */}
+              {error && (
+                <div className="mt-6 text-center text-red-500 font-['Oswald']">
+                  {error}
+                </div>
+              )}
 
-                <div className="mt-8 sm:mt-12 md:mt-16 space-y-6 sm:space-y-8 md:space-y-10">
-                  {/* Height */}
-                  <div className="flex justify-between border-b border-gray-300 pb-3 sm:pb-4">
-                    <input
-                      type="number"
-                      placeholder="HEIGHT"
-                      value={height}
-                      onChange={(e) => setHeight(e.target.value)}
-                      className="outline-none w-full font-semibold text-gray-700 text-sm sm:text-base"
+              {/* Form */}
+              <div className="mt-14 space-y-8">
+                {/* Height */}
+                <div className="flex items-center justify-between border-b border-[#BDBDBD] pb-4">
+                  <input
+                    type="number"
+                    placeholder="HEIGHT"
+                    value={height}
+                    onChange={(e) => setHeight(e.target.value)}
+                    className="
+                      w-full
+                      bg-transparent
+                      outline-none
+                      font-['Oswald']
+                      font-medium
+                      text-[15px]
+                      text-[#0b0101]
+                      placeholder:text-[#A0A0A0]
+                      uppercase
+                    "
+                  />
+                  <span
+                    className="
+                      font-['Oswald']
+                      font-medium
+                      text-[15px]
+                      text-black
+                      min-w-[45px]
+                      text-right
+                    "
+                  >
+                    Cm
+                  </span>
+                </div>
+
+                {/* Weight */}
+                <div className="flex items-center justify-between border-b border-[#BDBDBD] pb-4">
+                  <input
+                    type="number"
+                    placeholder="WEIGHT"
+                    value={weight}
+                    onChange={(e) => setWeight(e.target.value)}
+                    className="
+                      w-full
+                      bg-transparent
+                      outline-none
+                      font-['Oswald']
+                      font-medium
+                      text-[15px]
+                      text-[#0b0101]
+                      placeholder:text-[#A0A0A0]
+                      uppercase
+                    "
+                  />
+                  <span
+                    className="
+                      font-['Oswald']
+                      font-medium
+                      text-[15px]
+                      text-black
+                      min-w-[45px]
+                      text-right
+                    "
+                  >
+                    Kg
+                  </span>
+                </div>
+
+                {/* Age */}
+                <div className="flex items-center justify-between border-b border-[#BDBDBD] pb-4">
+                  <input
+                    type="number"
+                    placeholder="AGE"
+                    value={age}
+                    onChange={(e) => setAge(e.target.value)}
+                    className="
+                      w-full
+                      bg-transparent
+                      outline-none
+                      font-['Oswald']
+                      font-medium
+                      text-[15px]
+                      text-[#0b0101]
+                      placeholder:text-[#A0A0A0]
+                      uppercase
+                    "
+                  />
+                  <span
+                    className="
+                      font-['Oswald']
+                      font-medium
+                      text-[15px]
+                      text-black
+                      min-w-[45px]
+                      text-right
+                    "
+                  >
+                    Year
+                  </span>
+                </div>
+
+                {/* Gender */}
+                <div className="relative  border-b border-[#BDBDBD] pb-4">
+                  <select
+                    value={gender}
+                    onChange={(e) => setGender(e.target.value)}
+                    className="
+                      w-full
+                      appearance-none
+                      bg-transparent
+                      outline-none
+                      font-['Oswald']
+                      font-medium
+                      text-[15px]
+                      text-[#0b0101]
+                      uppercase
+                      cursor-pointer
+                    "
+                  >
+                    <option value="">GENDER</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+
+                  <svg
+                    className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text pointer-events-none"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
                     />
-                    <span className="font-bold text-sm sm:text-base">Cm</span>
-                  </div>
-
-                  {/* Weight */}
-                  <div className="flex justify-between border-b border-gray-300 pb-3 sm:pb-4">
-                    <input
-                      type="number"
-                      placeholder="WEIGHT"
-                      value={weight}
-                      onChange={(e) => setWeight(e.target.value)}
-                      className="outline-none w-full font-semibold text-gray-700 text-sm sm:text-base"
-                    />
-                    <span className="font-bold text-sm sm:text-base">Kg</span>
-                  </div>
-
-                  {/* Age */}
-                  <div className="flex justify-between border-b border-gray-300 pb-3 sm:pb-4">
-                    <input
-                      type="number"
-                      placeholder="AGE"
-                      value={age}
-                      onChange={(e) => setAge(e.target.value)}
-                      className="outline-none w-full font-semibold text-gray-700 text-sm sm:text-base"
-                    />
-                    <span className="font-bold text-sm sm:text-base">Year</span>
-                  </div>
-
-                  {/* Gender */}
-                  <div className="border-b border-gray-300 pb-3 sm:pb-4">
-                    <select
-                      value={gender}
-                      onChange={(e) => setGender(e.target.value)}
-                      className="w-full outline-none font-semibold text-gray-700 bg-transparent text-sm sm:text-base"
-                    >
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                    </select>
-                  </div>
+                  </svg>
                 </div>
               </div>
-
-              {/* BUTTON */}
-              <button
-                onClick={calculateBMI}
-                className="w-full bg-red-600 text-white py-5 sm:py-6 md:py-7 uppercase font-bold tracking-wider hover:bg-red-700 transition text-sm sm:text-base"
-              >
-                Calculate BMI →
-              </button>
             </div>
+
+            {/* Bottom Button */}
+            <button
+              onClick={calculateBMI}
+              className="
+                w-full
+                h-[68px]
+                bg-[#FF2A1F]
+                hover:bg-[#e6251b]
+                text-white
+                font-['Oswald']
+                font-medium
+                text-[18px]
+                uppercase
+                flex
+                items-center
+                justify-center
+                gap-4
+                transition-all
+                duration-300
+              "
+            >
+              CALCULATE BMI
+              <span className="text-xl">→</span>
+            </button>
           </div>
         </div>
       </div>

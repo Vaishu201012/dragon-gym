@@ -9,15 +9,53 @@ const Contact = () => {
   });
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    if (name === "name") {
+      const onlyLetters = value.replace(/[^a-zA-Z\s]/g, "");
+      setForm((prev) => ({
+        ...prev,
+        name: onlyLetters,
+      }));
+      return;
+    }
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleKeyDownName = (e) => {
+    const allowedKeys = [
+      "Backspace",
+      "Delete",
+      "ArrowLeft",
+      "ArrowRight",
+      "Tab",
+      " ",
+    ];
+
+    if (
+      !/^[a-zA-Z]$/.test(e.key) &&
+      !allowedKeys.includes(e.key)
+    ) {
+      e.preventDefault();
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const emailRegex = /^[a-zA-Z]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!emailRegex.test(form.email)) {
+      alert("Please enter a valid email address");
+      return;
+    }
+
     console.log(form);
+    alert("Form Submitted Successfully!");
   };
 
   return (
@@ -50,35 +88,47 @@ const Contact = () => {
             onSubmit={handleSubmit}
             className="flex flex-col"
           >
+            {/* Name */}
             <div className="mb-10">
-             <input
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                value={form.name}
+                onChange={handleChange}
+                onKeyDown={handleKeyDownName}
+                className="w-full bg-transparent border-b border-gray-400 pb-4 outline-none text-black placeholder:text-gray-500"
+              />
+            </div>
+
+            {/* Email */}
+            <div className="mb-10">
+   <input
   type="text"
-  name="name"
-  placeholder="Name"
-  value={form.name}
-  onChange={handleChange}
+  name="email"
+  placeholder="Email"
+  value={form.email}
+  onChange={(e) =>
+    setForm({
+      ...form,
+      email: e.target.value
+        .toLowerCase()
+        .replace(/[^a-z0-9@.]/g, ""),
+    })
+  }
   className="w-full bg-transparent border-b border-gray-400 pb-4 outline-none text-black placeholder:text-gray-500"
 />
             </div>
 
-            <div className="mb-10">
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                value={form.email}
-                onChange={handleChange}
-                className="w-full bg-transparent border-b border-gray-400 pb-4 outline-none text-black placeholder:text-gray-500"
-              />  
-            </div>
-
+            {/* Message */}
             <div className="mb-14">
               <textarea
                 rows="4"
                 name="message"
                 placeholder="Message"
                 value={form.message}
-                onChange={handleChange}  className="w-full bg-transparent border-b border-gray-400 pb-4 outline-none text-black placeholder:text-gray-500"
+                onChange={handleChange}
+                className="w-full bg-transparent border-b border-gray-400 pb-4 outline-none text-black placeholder:text-gray-500"
               />
             </div>
 

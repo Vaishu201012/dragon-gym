@@ -1,181 +1,187 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import beastLogo from '../assets/beastlogo.svg';
+import React, { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import beastLogo from "../assets/beastlogo.svg";
 
-const Navbar = ({ onHomeRedirect }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
+/* Map display label → section id */
+const navLinks = [
+  { label: "ABOUT US",   id: "about"    },
+  { label: "FACILITIES", id: "facility" },
+  { label: "BMI",        id: "bmi"      },
+  { label: "SCHEDULE",   id: "schedule" },
+  { label: "REVIEWS",    id: "review"   },
+  { label: "COACHES",    id: "coaches"  },
+  { label: "BLOG",       id: "blog"     },
+  { label: "GALLERY",    id: "gallery"  },
+];
 
-  const navLinks = [
-    { name: 'ABOUT US', href: '#about' },
-    { name: 'FACILITY', href: '#facility' },
-    { name: 'BMI', href: '#bmi' },
-    { name: 'SCHEDULE', href: '#schedule' },
-    {name:'REVIEW' , href:'#review'},
-    { name: 'COACHES', href: '#coaches' },
-    { name: 'BLOG', href: '#blog' },
-    { name: 'GALLERY', href: '#gallery' },
-  ];
+const Navbar = () => {
+  const [isOpen,      setIsOpen]      = useState(false);
+  const [active,      setActive]      = useState("");
+  const [scrolled,    setScrolled]    = useState(false); // true once past hero
 
+  /* ── Detect scroll past hero ── */
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-
-      navLinks.forEach((link) => {
-        const section = document.querySelector(link.href);
-
-        if (section) {
-          const sectionTop = section.offsetTop - 150;
-          const sectionHeight = section.offsetHeight;
-
-          if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
-          ) {
-            setActiveSection(link.href.replace('#', ''));
-          }
-        }
-      });
+    const onScroll = () => {
+      // Hero is 100vh; switch bg after 80 % of that
+      setScrolled(window.scrollY > window.innerHeight * 0.8);
     };
-
-    window.addEventListener('scroll', handleScroll);
-
-    // Run once on load
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleLinkClick = () => {
-    if (onHomeRedirect) onHomeRedirect();
-    setIsOpen(false);
+  /* ── Smooth scroll helper ── */
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const handleClick = (item) => {
+    setActive(item.label);
+    setIsOpen(false);
+    scrollTo(item.id);
+  };
+
+  /* ── Nav background logic ──
+     • Over hero  → fully transparent
+     • Past hero  → solid black  */
+  const navBg = scrolled
+    ? "bg-black"
+    : "bg-transparent";
+
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-brand-black/90 backdrop-blur-md border-b border-white/10 shadow-lg py-3'
-          : 'py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+    <>
+      <nav className={`fixed top-0 left-0 w-full z-50 transition-colors duration-500 ${navBg}`}>
 
-        {/* Logo */}
-        <a
-          href="#home"
-          onClick={handleLinkClick}
-          className="flex items-center gap-2 group transition-transform duration-300 hover:scale-105"
-        >
-          <img
-            src={beastLogo}
-            className="h-10 w-auto"
-            alt="Beast Gym Logo"
-          />
-        </a>
+        {/* ═══════════════════════════
+            DESKTOP NAV
+        ═══════════════════════════ */}
+        <div className="hidden lg:flex h-16 w-full max-w-7xl mx-auto px-4 lg:px-0 items-center justify-between">
 
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-8">
-          <div className="flex gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={handleLinkClick}
-                className={`font-medium tracking-wide uppercase text-sm transition-all duration-300 no-underline ${
-                  activeSection === link.href.replace('#', '')
-                    ? 'text-red-700'
-                    : 'text-white/80 hover:text-red-600'
-                }`}
+          {/* Logo */}
+          <a
+            href="#home"
+            onClick={(e) => { e.preventDefault(); scrollTo("home"); setActive(""); }}
+            className="w-[180px] flex items-center"
+          >
+            <img src={beastLogo} alt="Beast Logo" className="h-10 w-auto object-contain" />
+          </a>
+
+          {/* Links */}
+          <div className="flex items-center">
+            {navLinks.map((item) => (
+              <button
+                key={item.label}
+                onClick={() => handleClick(item)}
+                className={`
+                  px-4 uppercase font-['Oswald'] text-[15px] font-normal
+                  leading-none transition-colors duration-300 cursor-pointer
+                  ${active === item.label ? "text-[#ff2a1f]" : "text-white hover:text-[#ff2a1f]"}
+                `}
               >
-                {link.name}
-              </a>
+                {item.label}
+              </button>
             ))}
           </div>
 
-          <a
-            href="#join"
-            onClick={handleLinkClick}
-            className="bg-brand-red hover:bg-red-700 text-white font-bold uppercase tracking-wider text-xs px-6 py-3 rounded shadow-md hover:shadow-[0_0_20px_rgba(255,36,36,0.4)] active:scale-95 transition-all duration-300"
+          {/* JOIN NOW */}
+          <button
+            onClick={() => { scrollTo("join"); setActive(""); }}
+            className="
+              h-11 w-[145px] bg-[#ff2a1f] flex items-center justify-center
+              text-white uppercase font-['Oswald'] text-[15px] font-medium
+              hover:bg-red-700 transition-colors duration-300 cursor-pointer
+            "
           >
-            Join Now
-          </a>
+            JOIN NOW
+          </button>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden text-white hover:text-orange-500 transition-colors"
-          aria-label="Toggle menu"
-        >
-          {isOpen ? (
-            <X className="w-7 h-7" />
-          ) : (
-            <Menu className="w-7 h-7" />
-          )}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      <div
-        className={`fixed inset-y-0 right-0 w-full max-w-sm bg-black border-l border-white/10 p-8 flex flex-col justify-between z-40 transition-transform duration-300 lg:hidden ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <div className="flex flex-col gap-8 mt-16">
-          <div className="flex justify-between items-center border-b border-white/10 pb-4">
-            <img
-              src={beastLogo}
-              className="h-9 w-auto"
-              alt="Beast Gym Logo"
-            />
-
-            <button
-              onClick={() => setIsOpen(false)}
-              className="text-white hover:text-orange-500"
-            >
-              <X className="w-6 h-6" />
-            </button>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={handleLinkClick}
-                className={`font-semibold uppercase tracking-widest text-lg transition-all duration-300 ${
-                  activeSection === link.href.replace('#', '')
-                    ? 'text-red-700'
-                    : 'text-white/80 hover:text-orange-500'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 pt-6">
+        {/* ═══════════════════════════
+            MOBILE TOP BAR
+        ═══════════════════════════ */}
+        <div className="lg:hidden h-16 flex items-center justify-between px-4">
           <a
-            href="#join"
-            onClick={handleLinkClick}
-            className="w-full block text-center bg-brand-red hover:bg-red-700 text-white font-bold uppercase tracking-wider py-4 rounded shadow-md hover:shadow-[0_0_20px_rgba(255,36,36,0.4)] transition-all duration-300"
+            href="#home"
+            onClick={(e) => { e.preventDefault(); scrollTo("home"); setIsOpen(false); }}
           >
-            Join Now
+            <img src={beastLogo} alt="Beast Logo" className="h-8 sm:h-9 w-auto object-contain" />
           </a>
-        </div>
-      </div>
 
+          <button
+            onClick={() => setIsOpen(true)}
+            className="text-white p-1"
+            aria-label="Open Menu"
+          >
+            <Menu size={28} />
+          </button>
+        </div>
+
+      </nav>
+
+      {/* ═══════════════════════════
+          MOBILE DRAWER
+      ═══════════════════════════ */}
       {/* Backdrop */}
-      {isOpen && (
-        <div
-          onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 lg:hidden"
-        />
-      )}
-    </nav>
+      <div
+        onClick={() => setIsOpen(false)}
+        className={`
+          fixed inset-0 bg-black/70 backdrop-blur-sm z-50 lg:hidden
+          transition-opacity duration-300
+          ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}
+        `}
+      />
+
+      {/* Drawer panel */}
+      <div
+        className={`
+          fixed top-0 right-0 h-screen w-[300px] max-w-[85vw]
+          bg-black z-[60] flex flex-col
+          transition-transform duration-300 ease-in-out
+          ${isOpen ? "translate-x-0" : "translate-x-full"}
+        `}
+      >
+        {/* Drawer header */}
+        <div className="flex justify-between items-center p-5 border-b border-white/10 shrink-0">
+          <img src={beastLogo} alt="Beast Logo" className="h-8 w-auto" />
+          <button
+            onClick={() => setIsOpen(false)}
+            className="text-white"
+            aria-label="Close Menu"
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        {/* Drawer links */}
+        <div className="flex flex-col flex-1 overflow-y-auto pt-2">
+          {navLinks.map((item) => (
+            <button
+              key={item.label}
+              onClick={() => handleClick(item)}
+              className={`
+                text-left px-6 py-4 uppercase font-['Oswald'] text-[16px]
+                border-b border-white/10 transition-colors duration-200 cursor-pointer
+                ${active === item.label ? "text-[#ff2a1f]" : "text-white hover:text-[#ff2a1f]"}
+              `}
+            >
+              {item.label}
+            </button>
+          ))}
+
+          {/* JOIN NOW */}
+          <button
+            onClick={() => { scrollTo("join"); setIsOpen(false); setActive(""); }}
+            className="
+              mx-6 mt-8 mb-6 bg-[#ff2a1f] hover:bg-red-700
+              text-center py-4 text-white uppercase font-['Oswald'] text-[15px]
+              transition-colors duration-300 cursor-pointer
+            "
+          >
+            JOIN NOW
+          </button>
+        </div>
+      </div>
+    </>
   );
 };
 

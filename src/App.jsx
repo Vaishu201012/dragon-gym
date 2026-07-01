@@ -79,7 +79,7 @@ function App() {
           {/* Testimonials */}
           <Review/>
 
-        
+        {/* Join Section */}
          <Join/>
 
           {/* Trainers Grid */}

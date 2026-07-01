@@ -16,24 +16,22 @@ const About = () => {
               About Us
             </h1>
 
-            <h3 className="mt-4 md:mt-6 text-sm sm:text-base md:text-lg uppercase text-gray-500 font-semibold">
+            <h3 className="mt-4 md:mt-6 text-sm sm:text-base md:text-lg uppercase text-gray-500 w-550 raleway">
               Know More To Be More With Us
             </h3>
 
-            <p className="mt-6 md:mt-10 text-[#606060] text-sm sm:text-base md:text-lg leading-7 md:leading-9 max-w-xl mx-auto lg:mx-0">
-              Lorem ipsum dolor sit amet consectetur. Non faucibus ut turpis
-              magnis suscipit. Lorem etiam sem condimentum ultrices mauris
-              lacus. Vel sed eget nulla sit sit. Vitae aliquet fames accumsan
-              magna tempor et adipiscing aliquet ac.
-
-              <br />
-              <br />
-
-              Lorem ipsum dolor sit amet consectetur. Non faucibus ut turpis
-              magnis suscipit. Lorem etiam sem condimentum ultrices mauris
-              lacus. Vel sed eget nulla sit sit. Vitae aliquet fames accumsan
-              magna tempor et adipiscing aliquet ac.
-            </p>
+           <p className="mt-6 md:mt-10 text-[#606060] text-sm sm:text-base md:text-lg leading-7 md:leading-9 max-w-xl mx-auto lg:mx-0">
+  Lorem ipsum dolor sit amet consectetur. Non faucibus ut turpis magnis
+  suscipit. Lorem etiam sem condimentum ultrices mauris lacus. Vel sed eget
+  nulla sit sit. Vitae aliquet fames accumsan magna tempor et adipiscing
+  aliquet arcu. Mauris nisi mauris dignissim morbi. Donec aliquam nisl eu
+  pretium tortor enim nunc risus rhoncus. Urna a eu in nibh mi malesuada.
+  Eget curabitur bibendum semper non eget. Nibh faucibus eget fermentum nibh
+  mauris. Turpis eget in morbi nec. Sit at luctus ultricies tristique magna
+  pulvinar. Semper scelerisque fringilla ut ornare cum nibh scelerisque.
+  Vitae pharetra vitae in proin. Odio id arcu egestas eget imperdiet enim
+  amet massa nulla.
+</p>
           </div>
 
           {/* Right Image */}
